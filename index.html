@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆款选题蒸馏 · 不用填 Key，一键出选题</title>
+<meta name="description" content="填赛道搜 YouTube、B站、GitHub 与讨论区的真实热门信号，拆对标频道和热评，生成带依据的选题。不用注册，不用填 Key。">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--line:#e2d8c4;--txt:#22301f;--mut:#6d7263;--acc:#2e7d4f;--acc2:#c25e2e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 18px 70px}
+header{padding:18px 0 8px;border-bottom:3px double var(--line)}h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}h1 em{color:var(--acc);font-style:normal}
+.sub{color:var(--mut);max-width:720px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}.chip b{color:var(--acc2)}
+.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 20px;font-size:15px;cursor:pointer}
+.tabs button.on{color:#fff;background:var(--acc);border-color:var(--acc);font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 12px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:720px){.row,.row3{grid-template-columns:1fr}}
+.plats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.plats button{background:#fff;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.plats button.on{color:#fff;background:var(--acc2);border-color:var(--acc2);font-weight:700}
+.go{width:100%;margin-top:20px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
+.go:disabled{opacity:.55;cursor:wait}.go2{background:var(--acc2)}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+.err{background:#f7e3dc;border:1px solid #d8a08a;color:#6b2d16;border-radius:10px;padding:12px 14px;margin-top:16px;display:none}
+.sum{background:#e9f2e4;border:1px solid #b9d2ab;border-radius:12px;padding:14px 16px;margin:22px 0 6px;display:none}
+.tools{display:none;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tools button,.mini{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px 14px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.card h3{margin:0 0 6px;font-size:18px}.meta{color:var(--mut);font-size:13px}
+.score{float:right;background:var(--acc);color:#fff;font-weight:800;border-radius:9px;padding:2px 10px}
+.tag{color:var(--acc2);font-size:12px;border:1px solid var(--acc2);border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap}
+a{color:var(--acc)}ul{margin:8px 0;padding-left:20px}
+.fav{cursor:pointer;background:none;border:0;font-size:17px;color:var(--mut)}.fav.on{color:var(--acc)}
+footer{color:var(--mut);text-align:center;font-size:13px;margin-top:44px}
+.hist{margin-top:26px}.hist button{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:2px 6px 2px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;font-size:13px}
+.steps span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut);background:var(--card)}
+.steps span.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.src{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.src img{width:120px;height:68px;object-fit:cover;border-radius:8px;background:#e8dfca;flex:none}
+@media(max-width:560px){.src img{width:88px;height:52px}}
+h2.sec{font-size:20px;margin:28px 0 4px}h2.sec small{color:var(--mut);font-size:13px;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.kv{display:flex;gap:16px;flex-wrap:wrap}.kv b{font-size:20px;color:var(--acc)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr);gap:20px;align-items:start;margin-top:6px}
+.col-form{position:sticky;top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.col-form{position:static;order:-1}}
+</style></head><body><div class="wrap">
+<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:14px">
+<span style="border:1px dashed var(--acc2);border-radius:9px;padding:5px 11px">Monid · <a href="https://app.monid.ai" target="_blank" rel="noopener">去注册</a></span>
+<span style="border:1px dashed var(--acc2);border-radius:9px;padding:5px 11px">Popost · <a href="https://popost.ai/?ref=ptvJMR8x" target="_blank" rel="noopener">去注册</a></span>
+<span style="border:1px solid var(--line);border-radius:9px;padding:5px 11px">GitHub 项目：<a href="https://github.com/1088766-sketch/wuhiufan-topic-distill" target="_blank" rel="noopener">wuhiufan-topic-distill</a></span>
+</div>
+<header><h1>今天做什么选题？<em>先看数据。</em></h1>
+<p class="sub">填赛道，一次搜完 YouTube、B站、GitHub 和讨论区的真实热门信号，拆对标频道、读热评和字幕开头，再出带依据的选题。不用注册，不用填 Key。</p>
+<div class="chips"><span class="chip">YouTube <b>免费</b></span><span class="chip">B站 <b>免费</b></span><span class="chip">GitHub <b>免费</b></span><span class="chip">讨论区 <b>免费</b></span><span class="chip">热评+字幕 <b>免费</b></span><span class="chip">粘链接复刻 <b>免费</b></span></div>
+<button class="mini" id="sample">先看示例结果</button>
+</header>
+
+<div class="layout"><div class="col-results" id="colResults"><div class="card" id="placeholder"><h3>结果出在这里</h3>
+<p class="meta">右边填赛道点「开始搜集」，左边依次出：各平台爆款、标题句式、对标频道中位数、热评归类、字幕开头；看完再点「出选题」。</p>
+<p class="meta">没想好赛道？点页首「先看示例结果」。</p></div></div><div class="col-form"><div class="tabs"><button id="tabA" class="on">蒸馏选题</button><button id="tabB">复刻爆款</button></div>
+<div class="steps" id="steps"><span class="on">1 填赛道</span><span>2 开始搜集</span><span>3 看各平台结果</span><span>4 出选题</span></div>
+
+<section class="panel" id="panelA">
+<label>赛道关键词（必填，中英文都行；多个用逗号分开，最多 3 个）</label>
+<input id="niche" placeholder="例：AI 工具教程, AI video tools, 幼儿英语启蒙">
+<div class="row">
+<div><label>YouTube 对标频道（可选，填 @handle、频道链接或频道名）</label><input id="bench" placeholder="例：@某频道 或频道名"></div>
+<div><label>你的定位（可选，出选题时参考）</label><input id="pos" placeholder="例：给零基础新手"></div>
+</div>
+<div class="row3">
+<div><label>Reddit 社区（可选，如 r/artificial；无免 Key 接口时如实跳过）</label><input id="reddit" placeholder="例：artificial"></div>
+<div><label>X 对标账号（可选，只取公开资料）</label><input id="xacc" placeholder="例：@someone"></div>
+<div><label>出几条选题</label><select id="count"><option>6</option><option selected>10</option><option>12</option></select></div>
+</div>
+<label>数据源（免费）</label><div class="plats" id="plats">
+<button data-p="youtube" class="on">YouTube</button><button data-p="bilibili" class="on">B站</button>
+<button data-p="github" class="on">GitHub</button><button data-p="hn" class="on">讨论区</button>
+<button data-p="reddit">Reddit（试）</button></div>
+<label>深挖</label><div class="plats" id="deep">
+<button data-p="comments" class="on">热评归类</button><button data-p="subtitles" class="on">字幕开头</button></div>
+<p class="note" id="estimate">本次预计：免费公开源约 10-20 次调用，费用 ¥0，不用填 Key。</p>
+<button class="go" id="go">开始搜集</button>
+<button class="go go2" id="goTopics" style="display:none">出选题</button>
+<details><summary>付费对标（X / 小红书 / 抖音）说明</summary>
+<p class="note">这三个平台的搜索没有免 Key 公开接口，本站不假装能搜，也不让你填 Key。可行路子：①在平台搜到爆款后，复制链接到「复刻爆款」拆；②小红书、视频号用手机端复制链接，抖音手机/电脑端都可以，整段分享文案直接粘也行，会自动识别链接。想自己跑付费接口，可从页首注册 Monid。</p></details>
+</section>
+
+<section class="panel" id="panelB" style="display:none">
+<label>粘视频链接，或整段分享文案（自动识别里面的链接）</label>
+<textarea id="link" rows="4" placeholder="支持 YouTube、TikTok、抖音、B站、小红书、视频号等公开视频链接"></textarea>
+<p class="note">注意事项：小红书、视频号用手机端复制链接；抖音手机/电脑端都可以；整段分享文案直接粘进来也行。</p>
+<button class="go" id="goB">拆这条爆款</button>
+<p class="note">只取公开信息（标题、播放、点赞、评论数、时长、简介、标签，YouTube 另读字幕开头），不下载视频。</p>
+</section>
+
+</div></div>
+<div class="err" id="err"></div><div class="sum" id="sum"></div>
+<div class="tools" id="tools">
+<button id="copy">复制选题（Markdown）</button><button id="dl">下载 Markdown</button>
+<button id="dlJson">下载全部数据（JSON）</button><button id="onlyFav">只看收藏</button>
+<button id="sortScore">按评分排序</button></div>
+<div id="collectOut"></div><div id="out"></div>
+<div class="hist" id="hist"></div>
+<footer>爆款选题蒸馏 · wuhiufan 出品 · 数据来自公开免费源，选题请换自己的实测再发</footer>
+</div>
+<script>
+const API="https://129-225-162-130.sslip.io";
+const $=id=>document.getElementById(id);
+let collectData=null,last=null,favs=new Set(JSON.parse(localStorage.getItem("favs")||"[]")),onlyFav=false,sortDesc=true;
+$("tabA").onclick=()=>tab(true);$("tabB").onclick=()=>tab(false);
+function tab(a){$("tabA").classList.toggle("on",a);$("tabB").classList.toggle("on",!a);
+$("panelA").style.display=a?"":"none";$("panelB").style.display=a?"none":"";$("steps").style.display=a?"flex":"none"}
+document.querySelectorAll("#plats button,#deep button").forEach(b=>b.onclick=()=>{b.classList.toggle("on");estimate()});
+function estimate(){const p=document.querySelectorAll("#plats button.on").length;
+const k=Math.max(1,($("niche").value.split(/[,，]/).filter(x=>x.trim()).length));
+$("estimate").textContent=`本次预计：免费公开源约 ${p*k+5} 次调用，费用 ¥0，不用填 Key。`}
+$("niche").oninput=estimate;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(n){return n==null?"—":Number(n).toLocaleString()}
+function dur(s){if(s==null)return "";s=Math.round(s);return s>=60?Math.floor(s/60)+"分"+(s%60)+"秒":s+"秒"}
+function showErr(m){$("err").style.display=m?"block":"none";$("err").textContent=m||""}
+function setStep(n){document.querySelectorAll("#steps span").forEach((s,i)=>s.classList.toggle("on",i<n))}
+async function post(path,body){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.json()}
+function srcHtml(s){return `<div class="src">${s.thumbnail?`<img src="${esc(s.thumbnail)}" loading="lazy" alt="">`:""}
+<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
+<div class="meta">${esc(s.platform)} · ${esc(s.author)} · ${esc(s.metric_label)} ${fmt(s.metric)}${s.duration?" · "+dur(s.duration):""}</div></div></div>`}
+function renderCollect(){const ph=$("placeholder");if(ph)ph.style.display="none";
+  if(!collectData)return;const d=collectData;let h="";
+  h+=`<h2 class="sec">搜集结果 <small>${esc(JSON.stringify(d.by_platform))} · 约 ${d.calls_estimate} 次免费调用 · ${esc(d.cost)}</small></h2>`;
+  if(d.pattern_counts&&d.pattern_counts.length)
+    h+=`<div class="card"><h3>标题句式分布</h3><p>${d.pattern_counts.map(p=>`${esc(p.pattern)} × ${p.count}`).join("　")}</p></div>`;
+  const plats=[...new Set(d.sources.map(s=>s.platform))];
+  for(const p of plats){
+    const list=d.sources.filter(s=>s.platform===p).slice(0,12);
+    h+=`<div class="card"><h3>${esc(p)} 爆款（${list.length}）</h3>${list.map(srcHtml).join("")}</div>`;
+  }
+  if(d.benchmark){const b=d.benchmark;
+    h+=`<div class="card"><h3>对标频道蒸馏：${esc(b.name)} <span class="tag">${esc(b.mode)}</span></h3>
+    <div class="kv"><span>样本 <b>${b.all_count||0}</b> 条</span><span>播放中位数 <b>${fmt(b.median)}</b></span></div>
+    ${b.groups&&b.groups.length?`<ul>${b.groups.map(g=>`<li>${esc(g.label)}：${g.count} 条，中位播放 ${fmt(g.median)}，最高「${esc(g.top)}」</li>`).join("")}</ul>`:""}
+    ${b.formula?`<p>${esc(b.formula)}</p>`:""}${(b.videos||[]).map(srcHtml).join("")}</div>`;
+  }
+  if(d.comment_summary&&d.comment_summary.length){
+    h+=`<h2 class="sec">热评归类 <small>观众在要什么</small></h2><div class="grid">`+
+    d.comment_summary.map(g=>`<div class="card"><h3>${esc(g.class)} × ${g.count}</h3>`+
+      g.top.map(c=>`<p>「${esc(c.text)}」<span class="meta"> ${fmt(c.likes)} 赞 · ${esc(c.author)}</span></p>`).join("")+"</div>").join("")+"</div>";
+  }
+  if(d.openings&&d.openings.length){
+    h+=`<h2 class="sec">字幕开头 <small>爆款前几句怎么说</small></h2>`+
+    d.openings.map(o=>`<div class="card"><h3>${esc(o.opening_type)}</h3><p class="meta">${esc(o.video_title)}</p><p>${esc(o.opening)}</p></div>`).join("");
+  }
+  if(d.errors&&d.errors.length)h+=`<p class="note">${d.errors.map(esc).join("；")}</p>`;
+  $("collectOut").innerHTML=h;
+}
+$("go").onclick=async()=>{
+  const raw=$("niche").value.trim();if(!raw)return showErr("先填赛道关键词。");
+  const keywords=raw.split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const plats=[...document.querySelectorAll("#plats button.on")].map(b=>b.dataset.p);
+  if(!plats.length)return showErr("至少选一个数据源。");
+  const deep=[...document.querySelectorAll("#deep button.on")].map(b=>b.dataset.p);
+  showErr("");setStep(2);$("go").disabled=true;$("go").textContent="正在搜各平台信号，约半分钟到一分钟…";
+  $("out").innerHTML="";last=null;
+  try{
+    const r=await post("/api/collect",{niche:keywords[0],keywords,benchmark:$("bench").value.trim(),
+      positioning:$("pos").value.trim(),reddit_community:$("reddit").value.trim().replace(/^r\//,""),
+      x_account:$("xacc").value.trim(),platforms:plats,
+      comments:deep.includes("comments"),subtitles:deep.includes("subtitles")});
+    if(!r.ok)throw new Error(r.error||"失败了");
+    collectData=r;renderCollect();setStep(3);
+    $("goTopics").style.display="block";$("tools").style.display="flex";
+    $("sum").style.display="block";
+    $("sum").textContent=`搜集完成：${r.sources.length} 条信号，热评 ${(r.comments||[]).length} 条。看完结果点「出选题」。`;
+    $("goTopics").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){showErr(e.message==="Failed to fetch"?"连不上后端，稍后再试。":e.message)}
+  $("go").disabled=false;$("go").textContent="开始搜集";
+};
+$("goTopics").onclick=async()=>{
+  if(!collectData)return showErr("先开始搜集。");
+  showErr("");$("goTopics").disabled=true;$("goTopics").textContent="正在出选题…";
+  try{
+    const r=await post("/api/topics",{collect:collectData,positioning:$("pos").value.trim(),count:+$("count").value});
+    if(!r.ok)throw new Error(r.error||"失败了");
+    last=r;setStep(4);saveHist(r);render();
+    $("out").scrollIntoView({behavior:"smooth"});
+  }catch(e){showErr(e.message)}
+  $("goTopics").disabled=false;$("goTopics").textContent="出选题";
+};
+$("goB").onclick=async()=>{
+  showErr("");$("goB").disabled=true;$("goB").textContent="正在拆…";
+  try{
+    const r=await post("/api/replicate",{text:$("link").value});
+    if(!r.ok)throw new Error(r.error||"失败了");
+    const s=r.source;collectData=null;last=null;$("collectOut").innerHTML="";
+    $("sum").style.display="block";
+    $("sum").innerHTML=`<b>原帖</b>：${esc(s.title)}<br><span class="meta">${esc(s.platform)} · ${esc(s.author)}`+
+      `${s.views!=null?" · 播放 "+fmt(s.views):""}${s.likes!=null?" · 点赞 "+fmt(s.likes):""}`+
+      `${s.comments!=null?" · 评论 "+fmt(s.comments):""}${s.duration?" · "+dur(s.duration):""}</span>`+
+      `${s.thumbnail?`<br><img src="${esc(s.thumbnail)}" style="max-width:320px;border-radius:10px;margin-top:8px" alt="">`:""}`;
+    const ph=$("placeholder");if(ph)ph.style.display="none";$("out").innerHTML=`<div class="card"><h3>复刻打法</h3><ul>${r.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <h3>分秒提纲</h3><ul>${r.timed_outline.map(t=>`<li>${esc(t.at)}：${esc(t.do)}</li>`).join("")}</ul>
+    <h3>标题变体（借结构不借原句）</h3><ul>${r.title_variants.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <p class="meta">封面大字建议：${esc(r.cover_text)}</p>
+    ${r.opening?`<h3>字幕开头（${esc(r.opening.opening_type)}）</h3><p>${esc(r.opening.opening)}</p>`:""}
+    ${s.description?`<details><summary>原帖简介</summary><p>${esc(s.description)}</p></details>`:""}
+    ${s.tags&&s.tags.length?`<p class="meta">标签：${s.tags.map(esc).join(" / ")}</p>`:""}
+    <p class="meta">原帖：<a href="${esc(s.url)}" target="_blank" rel="noopener">打开看看</a></p></div>`;
+    $("tools").style.display="none";
+  }catch(e){showErr(e.message==="Failed to fetch"?"连不上后端，稍后再试。":e.message)}
+  $("goB").disabled=false;$("goB").textContent="拆这条爆款";
+};
+function render(){
+  if(!last)return;
+  $("sum").style.display="block";$("sum").textContent=last.summary;
+  $("tools").style.display="flex";
+  const topics=[...last.topics].sort((a,b)=>sortDesc?b.score-a.score:a.score-b.score);
+  $("out").innerHTML="<h2 class='sec'>选题清单</h2>"+topics.map((t,i)=>{
+    if(onlyFav&&!favs.has(t.title))return "";
+    const e=t.evidence;
+    return `<div class="card"><span class="score">${t.score}</span><h3>${i+1}. ${esc(t.title)}<span class="tag">${esc(t.pattern)}</span><span class="tag">${esc(t.format||"")}</span>
+    <button class="fav${favs.has(t.title)?" on":""}" data-t="${esc(t.title)}">★</button></h3>
+    <p>${esc(t.hook)}</p><p class="meta">${esc(t.basis||"")}</p><p class="meta">角度：${esc(t.angle)}</p>
+    <ul>${t.outline.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+    <p class="meta">评分（编辑评估）：${Object.entries(t.scores||{}).map(([k,v])=>k+" "+v).join(" · ")}</p>
+    <p class="meta">避坑：${esc(t.pitfall)}</p>
+    <p class="meta">依据：<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>（${esc(e.platform)} · ${esc(e.metric_label)} ${fmt(e.metric)}）</p></div>`;
+  }).join("")||"<p class='note'>还没有收藏，点选题旁边的 ★ 收藏。</p>";
+  document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{
+    favs.has(b.dataset.t)?favs.delete(b.dataset.t):favs.add(b.dataset.t);
+    localStorage.setItem("favs",JSON.stringify([...favs]));render();});
+}
+function md(){
+  if(!last)return "";
+  let s=`# ${last.niche} 选题蒸馏\n\n${last.summary}\n\n`+last.topics.map((t,i)=>
+   `## ${i+1}. ${t.title}（${t.pattern} · ${t.format||""} · ${t.score}分）\n- 钩子：${t.hook}\n- ${t.basis||""}\n- 角度：${t.angle}\n- 提纲：${t.outline.join("；")}\n- 避坑：${t.pitfall}\n- 依据：${t.evidence.title} ${t.evidence.url}`).join("\n\n");
+  if(collectData){
+    s+=`\n\n## 原始信号\n`+collectData.sources.map(x=>`- [${x.platform}] ${x.title}（${x.metric_label} ${x.metric}）${x.url}`).join("\n");
+    if(collectData.comments&&collectData.comments.length)
+      s+=`\n\n## 热评\n`+collectData.comments.map(c=>`- [${c.class}] ${c.text}（${c.likes} 赞）`).join("\n");
+  }
+  return s;
+}
+function download(name,text,type){const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$("copy").onclick=()=>navigator.clipboard.writeText(md()).then(()=>$("copy").textContent="已复制");
+$("dl").onclick=()=>download("选题蒸馏.md",md(),"text/markdown");
+$("dlJson").onclick=()=>download("选题蒸馏-全部数据.json",
+  JSON.stringify({collect:collectData,topics:last},null,2),"application/json");
+$("onlyFav").onclick=()=>{onlyFav=!onlyFav;$("onlyFav").textContent=onlyFav?"看全部":"只看收藏";render()};
+$("sortScore").onclick=()=>{sortDesc=!sortDesc;render()};
+function saveHist(r){let h=JSON.parse(localStorage.getItem("hist")||"[]");
+h.unshift({niche:r.niche,summary:r.summary,topics:r.topics});h=h.slice(0,8);
+localStorage.setItem("hist",JSON.stringify(h));drawHist()}
+function drawHist(){const h=JSON.parse(localStorage.getItem("hist")||"[]");
+$("hist").innerHTML=h.length?"<p class='note'>历史蒸馏："+h.map((r,i)=>`<button data-i="${i}">${esc(r.niche)}</button>`).join("")+"</p>":"";
+document.querySelectorAll("#hist button").forEach(b=>b.onclick=()=>{last=h[+b.dataset.i];render();scrollTo(0,0)})}
+$("sample").onclick=()=>{
+  tab(true);setStep(4);
+  collectData={niche:"AI 视频（示例）",by_platform:{YouTube:2,"B站":1},calls_estimate:0,cost:"示例数据",
+   sources:[{platform:"YouTube",title:"示例：I Tested Every AI Video Tool",url:"https://www.youtube.com",metric:4180000,metric_label:"播放",author:"示例频道",duration:754,thumbnail:""},
+            {platform:"B站",title:"示例：AI视频工具横评，新手只留这3个",url:"https://www.bilibili.com",metric:860000,metric_label:"播放",author:"示例UP主",duration:482,thumbnail:""}],
+   pattern_counts:[{pattern:"收敛清单",count:2},{pattern:"实测对比",count:1}],
+   benchmark:null,comment_summary:[{class:"求推荐",count:5,top:[{text:"示例热评：新手到底先用哪个？",likes:128,author:"@demo"}]}],
+   openings:[{opening_type:"结论先行",video_title:"示例视频",opening:"示例字幕开头：先给结果，再拆步骤。"}],comments:[],errors:["这是示例数据，填自己的赛道跑一轮才是真数据"]};
+  last={niche:"AI 视频（示例）",summary:"示例结果：真实运行时这里是本轮信号总览、最高播放和热评归类。",
+   topics:[{title:"别装一堆：AI 视频最后只留这几个",pattern:"收敛清单",format:"短视频",score:92.4,
+    scores:{"热度":92.4,"差异化":88,"可做性":90},hook:"开头先给成片，再拆为什么只留这几个。",
+    basis:"依据：示例信号标题命中「收敛清单」结构。",angle:"给刚入门的人，只讲一个能当天跑通的小结果。",
+    outline:["结果先行","照着做 3-5 步","翻车点","清单收尾"],pitfall:"换场景、换实测、换清单。",
+    evidence:collectData.sources[0]}]};
+  renderCollect();render();$("tools").style.display="flex";
+  $("sum").style.display="block";$("sum").textContent=last.summary;
+};
+["err","sum","tools","collectOut","out","hist"].forEach(id=>$("colResults").appendChild($(id)));
+drawHist();estimate();
+const h0=JSON.parse(localStorage.getItem("hist")||"[]");if(h0.length){last=h0[0];render()}
+</script></body></html>
