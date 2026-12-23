@@ -3,64 +3,109 @@
 <title>爆款选题蒸馏 · 不用填 Key，一键出选题</title>
 <meta name="description" content="填赛道搜 YouTube、B站、GitHub 与讨论区的真实热门信号，拆对标频道和热评，生成带依据的选题。不用注册，不用填 Key。">
 <style>
-:root{--bg:#f6f1e7;--card:#fffdf8;--line:#e2d8c4;--txt:#22301f;--mut:#6d7263;--acc:#2e7d4f;--acc2:#c25e2e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-.wrap{max-width:1280px;margin:0 auto;padding:28px 18px 70px}
-header{padding:18px 0 8px;border-bottom:3px double var(--line)}h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}h1 em{color:var(--acc);font-style:normal}
-.sub{color:var(--mut);max-width:720px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}.chip b{color:var(--acc2)}
-.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
-.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 20px;font-size:15px;cursor:pointer}
-.tabs button.on{color:#fff;background:var(--acc);border-color:var(--acc);font-weight:700}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
-input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 12px;font-size:15px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-@media(max-width:720px){.row,.row3{grid-template-columns:1fr}}
-.plats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.plats button{background:#fff;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.plats button.on{color:#fff;background:var(--acc2);border-color:var(--acc2);font-weight:700}
-.go{width:100%;margin-top:20px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
-.go:disabled{opacity:.55;cursor:wait}.go2{background:var(--acc2)}
-.note{color:var(--mut);font-size:13px;margin-top:12px}
-.err{background:#f7e3dc;border:1px solid #d8a08a;color:#6b2d16;border-radius:10px;padding:12px 14px;margin-top:16px;display:none}
-.sum{background:#e9f2e4;border:1px solid #b9d2ab;border-radius:12px;padding:14px 16px;margin:22px 0 6px;display:none}
-.tools{display:none;gap:8px;margin:14px 0;flex-wrap:wrap}
-.tools button,.mini{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px 14px;cursor:pointer}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
-.card h3{margin:0 0 6px;font-size:18px}.meta{color:var(--mut);font-size:13px}
-.score{float:right;background:var(--acc);color:#fff;font-weight:800;border-radius:9px;padding:2px 10px}
-.tag{color:var(--acc2);font-size:12px;border:1px solid var(--acc2);border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap}
-a{color:var(--acc)}ul{margin:8px 0;padding-left:20px}
-.fav{cursor:pointer;background:none;border:0;font-size:17px;color:var(--mut)}.fav.on{color:var(--acc)}
-footer{color:var(--mut);text-align:center;font-size:13px;margin-top:44px}
-.hist{margin-top:26px}.hist button{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:2px 6px 2px 0}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;font-size:13px}
-.steps span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut);background:var(--card)}
+:root{--bg:#f3eee1;--card:#fffefa;--line:#e6dcc6;--txt:#1e2b1c;--mut:#71755f;--acc:#256b45;--acc-d:#17452c;--acc2:#c25e2e;--soft:#eef3e6;--shadow:0 1px 2px rgba(60,50,20,.05),0 10px 30px -12px rgba(60,50,20,.18)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;
+background:radial-gradient(900px 480px at 85% -80px,rgba(194,94,46,.14),transparent 60%),radial-gradient(1000px 560px at -10% -120px,rgba(37,107,69,.16),transparent 60%),var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 4px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:.02em}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc-d));color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:var(--shadow)}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mut);letter-spacing:.14em}
+.navlinks{display:flex;gap:9px;flex-wrap:wrap}
+.navlinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--txt);text-decoration:none;box-shadow:0 1px 2px rgba(60,50,20,.06);transition:.15s}
+.navlinks a:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.navlinks a b{color:var(--acc2);font-weight:700}
+header{padding:44px 0 30px;max-width:820px}
+.eyebrow{color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.28em;margin:0 0 14px}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.16;margin:0 0 16px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--acc);background:linear-gradient(rgba(194,94,46,.30),rgba(194,94,46,.30)) left bottom/100% 34% no-repeat}
+.sub{color:#4c5340;font-size:17px;max-width:700px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 20px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 10px;font-size:13px;color:#4c5340;display:inline-flex;align-items:center;gap:7px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.chip b{color:var(--acc2)}
+.mini{background:transparent;color:var(--acc-d);border:1.5px solid var(--acc);border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s}
+.mini:hover{background:var(--acc);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(380px,.88fr);gap:26px;align-items:start}
+.col-form{position:sticky;top:18px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.col-form{position:static;order:-1}header{padding-top:28px}}
+.tabs{display:flex;gap:4px;background:#e9e1cd;border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;background:transparent;color:var(--mut);border:0;border-radius:10px;padding:10px;font-size:15px;cursor:pointer;transition:.15s}
+.tabs button.on{background:var(--card);color:var(--acc-d);font-weight:800;box-shadow:0 2px 8px rgba(60,50,20,.14)}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps span{flex:1;text-align:center;border:1px solid var(--line);border-radius:999px;padding:4px 2px;color:var(--mut);background:rgba(255,254,250,.6);font-size:12.5px;white-space:nowrap}
 .steps span.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
-.src{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.src img{width:120px;height:68px;object-fit:cover;border-radius:8px;background:#e8dfca;flex:none}
-@media(max-width:560px){.src img{width:88px;height:52px}}
-h2.sec{font-size:20px;margin:28px 0 4px}h2.sec small{color:var(--mut);font-size:13px;font-weight:400}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.kv{display:flex;gap:16px;flex-wrap:wrap}.kv b{font-size:20px;color:var(--acc)}
-details{margin-top:10px}summary{cursor:pointer;color:var(--acc)}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr);gap:20px;align-items:start;margin-top:6px}
-.col-form{position:sticky;top:14px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.col-form{position:static;order:-1}}
+.panel{background:var(--card);border:1px solid rgba(230,220,198,.8);border-radius:20px;padding:6px 22px 22px;box-shadow:var(--shadow)}
+label{display:block;font-size:13px;font-weight:700;color:#3d4636;margin:18px 0 7px}
+label:first-child{margin-top:16px}
+input,textarea,select{width:100%;background:#faf7ee;border:1.5px solid var(--line);border-radius:11px;color:var(--txt);padding:11px 13px;font-size:15px;font-family:inherit;transition:.15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(37,107,69,.16)}
+::placeholder{color:#a8a58f}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3>div:last-child{grid-column:span 2}.row3 select{max-width:190px}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}.row3>div:last-child{grid-column:auto}}
+.plats{display:flex;gap:8px;flex-wrap:wrap}
+.plats button{background:#faf7ee;color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;transition:.15s}
+.plats button:hover{border-color:var(--acc);color:var(--acc)}
+.plats button.on{color:#fff;background:var(--acc);border-color:var(--acc);font-weight:700}
+.go{width:100%;margin-top:22px;background:linear-gradient(135deg,#2e7d4f,var(--acc-d));color:#fff;border:0;border-radius:13px;padding:15px;font-size:17px;font-weight:800;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 22px -8px rgba(23,69,44,.55);transition:.15s}
+.go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 26px -8px rgba(23,69,44,.6)}
+.go:disabled{opacity:.55;cursor:wait}
+.go2{background:linear-gradient(135deg,#d06a33,#a34a20);box-shadow:0 10px 22px -8px rgba(163,74,32,.55)}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+details{margin-top:16px;background:var(--soft);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;color:var(--acc-d);font-size:14px;font-weight:700}
+.err{background:#f9e7de;border:1px solid #e0b198;color:#6b2d16;border-radius:13px;padding:13px 16px;margin-top:16px;display:none}
+.sum{background:linear-gradient(135deg,#eaf2df,#f4ecd8);border:1px solid #c9d8b4;border-radius:16px;padding:16px 18px;margin:0 0 6px;display:none;box-shadow:var(--shadow)}
+.tools{display:none;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tools button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;transition:.15s}
+.tools button:hover{border-color:var(--acc);color:var(--acc)}
+.card{background:var(--card);border:1px solid rgba(230,220,198,.85);border-radius:18px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.45}
+.card p{margin:8px 0}
+.meta{color:var(--mut);font-size:13px}
+#placeholder{border:1.5px dashed #cfc09c;background:rgba(255,254,250,.55);box-shadow:none;text-align:center;padding:52px 30px}
+#placeholder .big{font-size:40px;line-height:1;margin-bottom:14px}
+#placeholder h3{font-size:21px}
+#placeholder p{max-width:460px;margin:8px auto}
+.score{float:right;background:linear-gradient(135deg,#d06a33,#a34a20);color:#fff;font-weight:800;border-radius:11px;padding:3px 12px;margin-left:12px}
+.tag{display:inline-block;vertical-align:2px;color:var(--acc2);background:#f9ece2;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.fav{cursor:pointer;background:none;border:0;font-size:18px;color:#c9c2a8;padding:0 2px}.fav.on{color:var(--acc2)}
+footer{color:var(--mut);text-align:center;font-size:13px;margin-top:52px}
+.hist{margin-top:26px}.hist button{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:2px 6px 2px 0}
+.src{display:flex;gap:14px;padding:12px 8px;border-bottom:1px solid #efe7d2;border-radius:10px;align-items:center}
+.src:last-child{border-bottom:0}
+.src:hover{background:#faf7ee}
+.src img{width:128px;height:72px;object-fit:cover;border-radius:10px;background:#e8dfca;flex:none}
+.src a{font-weight:600;color:var(--txt)}
+.src a:hover{color:var(--acc)}
+@media(max-width:560px){.src img{width:92px;height:54px}}
+h2.sec{font-size:22px;margin:30px 0 2px;padding-left:13px;border-left:5px solid var(--acc2);line-height:1.3}
+h2.sec small{color:var(--mut);font-size:13px;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid .card{margin-top:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.kv{display:flex;gap:22px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+.kv b{font-size:22px;color:var(--acc)}
 </style></head><body><div class="wrap">
-<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:14px">
-<span style="border:1px dashed var(--acc2);border-radius:9px;padding:5px 11px">Monid · <a href="https://app.monid.ai" target="_blank" rel="noopener">去注册</a></span>
-<span style="border:1px dashed var(--acc2);border-radius:9px;padding:5px 11px">Popost · <a href="https://popost.ai/?ref=ptvJMR8x" target="_blank" rel="noopener">去注册</a></span>
-<span style="border:1px solid var(--line);border-radius:9px;padding:5px 11px">GitHub 项目：<a href="https://github.com/1088766-sketch/wuhiufan-topic-distill" target="_blank" rel="noopener">wuhiufan-topic-distill</a></span>
-</div>
-<header><h1>今天做什么选题？<em>先看数据。</em></h1>
+<div class="topbar">
+<div class="brand"><i>蒸</i><div>爆款选题蒸馏<small>WUHIUFAN TOPIC DISTILL</small></div></div>
+<nav class="navlinks">
+<a href="https://app.monid.ai" target="_blank" rel="noopener">Monid · <b>去注册</b></a>
+<a href="https://popost.ai/?ref=ptvJMR8x" target="_blank" rel="noopener">Popost · <b>去注册</b></a>
+<a href="https://github.com/1088766-sketch/wuhiufan-topic-distill" target="_blank" rel="noopener">GitHub 项目</a>
+</nav></div>
+<header><p class="eyebrow">不用注册 · 不用填 KEY · 免费公开源</p><h1>今天做什么选题？<em>先看数据。</em></h1>
 <p class="sub">填赛道，一次搜完 YouTube、B站、GitHub 和讨论区的真实热门信号，拆对标频道、读热评和字幕开头，再出带依据的选题。不用注册，不用填 Key。</p>
 <div class="chips"><span class="chip">YouTube <b>免费</b></span><span class="chip">B站 <b>免费</b></span><span class="chip">GitHub <b>免费</b></span><span class="chip">讨论区 <b>免费</b></span><span class="chip">热评+字幕 <b>免费</b></span><span class="chip">粘链接复刻 <b>免费</b></span></div>
 <button class="mini" id="sample">先看示例结果</button>
 </header>
 
-<div class="layout"><div class="col-results" id="colResults"><div class="card" id="placeholder"><h3>结果出在这里</h3>
+<div class="layout"><div class="col-results" id="colResults"><div class="card" id="placeholder"><div class="big">🧺</div><h3>结果出在这里</h3>
 <p class="meta">右边填赛道点「开始搜集」，左边依次出：各平台爆款、标题句式、对标频道中位数、热评归类、字幕开头；看完再点「出选题」。</p>
 <p class="meta">没想好赛道？点页首「先看示例结果」。</p></div></div><div class="col-form"><div class="tabs"><button id="tabA" class="on">蒸馏选题</button><button id="tabB">复刻爆款</button></div>
 <div class="steps" id="steps"><span class="on">1 填赛道</span><span>2 开始搜集</span><span>3 看各平台结果</span><span>4 出选题</span></div>
@@ -69,12 +114,12 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc)}
 <label>赛道关键词（必填，中英文都行；多个用逗号分开，最多 3 个）</label>
 <input id="niche" placeholder="例：AI 工具教程, AI video tools, 幼儿英语启蒙">
 <div class="row">
-<div><label>YouTube 对标频道（可选，填 @handle、频道链接或频道名）</label><input id="bench" placeholder="例：@某频道 或频道名"></div>
-<div><label>你的定位（可选，出选题时参考）</label><input id="pos" placeholder="例：给零基础新手"></div>
+<div><label>YouTube 对标频道（可选）</label><input id="bench" placeholder="例：@某频道 或频道名"></div>
+<div><label>你的定位（可选）</label><input id="pos" placeholder="例：给零基础新手"></div>
 </div>
 <div class="row3">
-<div><label>Reddit 社区（可选，如 r/artificial；无免 Key 接口时如实跳过）</label><input id="reddit" placeholder="例：artificial"></div>
-<div><label>X 对标账号（可选，只取公开资料）</label><input id="xacc" placeholder="例：@someone"></div>
+<div><label>Reddit 社区（可选）</label><input id="reddit" placeholder="例：artificial（无接口时跳过）"></div>
+<div><label>X 对标账号（可选）</label><input id="xacc" placeholder="例：@someone"></div>
 <div><label>出几条选题</label><select id="count"><option>6</option><option selected>10</option><option>12</option></select></div>
 </div>
 <label>数据源（免费）</label><div class="plats" id="plats">
