@@ -27,10 +27,12 @@ h1 em{font-style:normal;color:var(--acc);background:linear-gradient(rgba(194,94,
 .chip b{color:var(--acc2)}
 .mini{background:transparent;color:var(--acc-d);border:1.5px solid var(--acc);border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s}
 .mini:hover{background:var(--acc);color:#fff}
-.layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(380px,.88fr);gap:26px;align-items:start}
-.col-form{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbbf9f transparent;padding-right:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+/* 右栏全高固定侧栏：从页顶钉到页底，左面内容滚动时它不动（与原站固定方式镜像） */
+.col-form{position:fixed;top:0;right:0;bottom:0;width:432px;z-index:30;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbbf9f transparent;padding:18px 18px 26px;background:linear-gradient(180deg,#f8f3e4,#f3eee1);border-left:1px solid var(--line);box-shadow:-18px 0 36px -24px rgba(60,50,20,.35)}
 .col-form::-webkit-scrollbar{width:6px}.col-form::-webkit-scrollbar-thumb{background:#cbbf9f;border-radius:99px}
-@media(max-width:940px){.layout{grid-template-columns:1fr}.col-form{position:static;order:-1;max-height:none;overflow:visible}header{padding-top:28px}}
+@media(min-width:941px){.wrap{max-width:1020px;margin:0 432px 0 auto}}
+@media(max-width:940px){.col-form{position:static;order:-1;width:auto;overflow:visible;padding:0;background:none;border-left:0;box-shadow:none}header{padding-top:28px}}
 .tabs{display:flex;gap:4px;background:#e9e1cd;border-radius:14px;padding:4px;margin-bottom:12px}
 .tabs button{flex:1;background:transparent;color:var(--mut);border:0;border-radius:10px;padding:10px;font-size:15px;cursor:pointer;transition:.15s}
 .tabs button.on{background:var(--card);color:var(--acc-d);font-weight:800;box-shadow:0 2px 8px rgba(60,50,20,.14)}
