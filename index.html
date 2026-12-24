@@ -157,7 +157,7 @@ h2.sec small{color:var(--mut);font-size:13px;font-weight:400}
 <footer>爆款选题蒸馏 · wuhiufan 出品 · 数据来自公开免费源，选题请换自己的实测再发</footer>
 </div>
 <script>
-const API="https://129-225-162-130.sslip.io";
+const API="https://topic.820714.xyz";
 const $=id=>document.getElementById(id);
 let collectData=null,last=null,favs=new Set(JSON.parse(localStorage.getItem("favs")||"[]")),onlyFav=false,sortDesc=true;
 $("tabA").onclick=()=>tab(true);$("tabB").onclick=()=>tab(false);
@@ -170,7 +170,7 @@ $("estimate").textContent=`本次预计：免费公开源约 ${p*k+5} 次调用�
 $("niche").oninput=estimate;
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmt(n){return n==null?"—":Number(n).toLocaleString()}
-function dur(s){if(s==null)return "";s=Math.round(s);return s>=60?Math.floor(s/60)+"分"+(s%60)+"秒":s+"秒"}
+function dur(s){if(s==null)return "";s=Math.round(s);if(s>=3600)return Math.floor(s/3600)+"小时"+Math.floor(s%3600/60)+"分";return s>=60?Math.floor(s/60)+"分"+(s%60)+"秒":s+"秒"}
 function showErr(m){$("err").style.display=m?"block":"none";$("err").textContent=m||""}
 function setStep(n){document.querySelectorAll("#steps span").forEach((s,i)=>s.classList.toggle("on",i<n))}
 async function post(path,body){const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.json()}

@@ -3,7 +3,7 @@
 填赛道，搜 YouTube / B站 / GitHub / 讨论区的真实热门信号，拆对标频道、读热评，
 生成带依据的选题；粘链接拆爆款结构。不用注册，不用填 Key，后端只用免费公开源。
 
-- 在线站：https://129-225-162-130.sslip.io/
+- 在线站：https://topic.820714.xyz/
 - 布局：左结果、右表单（与同类工具左右镜像），配色与文案原创
 - 前端：index.html（单文件）
 - 后端：backend.py（Python 标准库 + yt-dlp，systemd 常驻，Caddy 反代 HTTPS）
